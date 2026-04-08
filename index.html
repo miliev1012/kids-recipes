@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yummy Adventures — Recipes for Little Chefs 👨‍🍳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow:  #ffd94a;
+    --orange:  #ff7c2a;
+    --red:     #ff4f5e;
+    --green:   #3dbf6f;
+    --blue:    #4ab3f4;
+    --purple:  #b57bee;
+    --bg:      #fffdf4;
+    --card:    #ffffff;
+    --text:    #2a2118;
+    --mid:     #7a6858;
+    --border:  #f0e8d8;
+    --radius:  18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #ff7c2a 0%, #ffd94a 60%, #3dbf6f 100%);
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.18) 0%, transparent 60%),
+                radial-gradient(circle at 80% 30%, rgba(255,255,255,0.12) 0%, transparent 50%);
+  }
+  .header-emoji {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.12);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  header p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.92);
+    font-weight: 600;
+    position: relative;
+  }
+
+  /* ── Nav / Category pills ── */
+  .cat-nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 24px 16px 16px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+    border-bottom: 2px solid var(--border);
+  }
+  .cat-pill {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--mid);
+    user-select: none;
+  }
+  .cat-pill:hover, .cat-pill.active { color: #fff; border-color: transparent; }
+  .cat-pill[data-cat="all"]       { --c: var(--orange); }
+  .cat-pill[data-cat="breakfast"] { --c: var(--yellow); }
+  .cat-pill[data-cat="lunch"]     { --c: var(--green); }
+  .cat-pill[data-cat="dinner"]    { --c: var(--blue); }
+  .cat-pill[data-cat="snack"]     { --c: var(--purple); }
+  .cat-pill:hover, .cat-pill.active { background: var(--c); }
+  .cat-pill.active { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+  /* ── Card Photo ── */
+  .card-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--border);
+  }
+  .card-photo-placeholder {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    background: linear-gradient(135deg, #fff5e8, #ffecd6);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .modal-photo {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+  .modal-photo-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    background: linear-gradient(135deg, #fff5e8, #ffecd6);
+  }
+
+  /* ── Grid ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+  .cat-section { margin-bottom: 48px; }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cat-header h2 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 22px;
+  }
+  .cat-badge {
+    font-size: 24px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cat-section[data-cat="breakfast"] .cat-badge { background: #fff3c4; }
+  .cat-section[data-cat="lunch"]     .cat-badge { background: #d4f5e0; }
+  .cat-section[data-cat="dinner"]    .cat-badge { background: #d4eeff; }
+  .cat-section[data-cat="snack"]     .cat-badge { background: #eedcff; }
+  .cat-section[data-cat="breakfast"] h2 { color: #b87c00; }
+  .cat-section[data-cat="lunch"]     h2 { color: #1d8a4a; }
+  .cat-section[data-cat="dinner"]    h2 { color: #1a6fa8; }
+  .cat-section[data-cat="snack"]     h2 { color: #7c3ec8; }
+
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  /* ── Recipe Card ── */
+  .recipe-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+  }
+  .card-top {
+    padding: 20px 20px 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .card-emoji {
+    font-size: 38px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .card-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .card-tagline {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.4;
+  }
+  .card-tags {
+    padding: 0 20px 14px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--border);
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tag.fun    { background: #fff3c4; color: #9a6600; }
+  .tag.easy   { background: #d4f5e0; color: #1a6a3a; }
+  .tag.finger { background: #d4eeff; color: #1a5a90; }
+  .tag.helper { background: #eedcff; color: #6a30b0; }
+  .tag.quick  { background: #ffe4d4; color: #c04a10; }
+  .tag.prep   { background: #f0f0f0; color: #555; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 100;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+    animation: popIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+  .modal-header {
+    padding: 28px 28px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--border);
+  }
+  .modal-emoji { font-size: 52px; flex-shrink: 0; line-height: 1; }
+  .modal-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .modal-tagline { font-size: 14px; color: var(--mid); margin-bottom: 8px; }
+  .modal-body { padding: 22px 28px 28px; }
+  .modal-section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    margin: 18px 0 8px;
+  }
+  .modal-section-title:first-child { margin-top: 0; }
+  .ingredients-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+  @media (max-width: 480px) { .ingredients-list { grid-template-columns: 1fr; } }
+  .ingredients-list li {
+    font-size: 14px;
+    color: var(--text);
+    padding: 3px 0;
+    border-bottom: 1px dotted var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .ingredients-list li::before { content: '·'; color: var(--orange); font-weight: bold; }
+  .steps-list {
+    list-style: none;
+    counter-reset: steps;
+  }
+  .steps-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .steps-list li::before {
+    content: counter(steps);
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-box {
+    background: #fffbe8;
+    border: 1.5px solid #ffd94a;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #7a5c00;
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--border);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--mid);
+    transition: background 0.15s;
+    z-index: 101;
+  }
+  .modal-close:hover { background: #e0d8cc; }
+  .modal-wrapper { position: relative; max-width: 600px; width: 100%; margin: auto; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--mid);
+    border-top: 2px solid var(--border);
+  }
+  /* ── Lightbox ── */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 10px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-emoji">👨‍🍳</span>
+  <h1>Yummy Adventures</h1>
+  <p>A recipe collection for little chefs aged 3–4 · 28 fun meals to explore!</p>
+</header>
+
+<div class="cat-nav">
+  <div class="cat-pill active" data-cat="all">🍽 All Recipes</div>
+  <div class="cat-pill" data-cat="breakfast">☀️ Breakfast</div>
+  <div class="cat-pill" data-cat="lunch">🌤 Lunch</div>
+  <div class="cat-pill" data-cat="dinner">🌙 Dinner</div>
+  <div class="cat-pill" data-cat="snack">⭐ Snacks</div>
+</div>
+
+<div class="container" id="main">
+
+  <!-- ═══ BREAKFAST ═══ -->
+  <div class="cat-section" data-cat="breakfast">
+    <div class="cat-header">
+      <div class="cat-badge">☀️</div>
+      <h2>Breakfast</h2>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card" onclick="openRecipe('bear-pancakes')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/bear-pancakes.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐻</div>
+          <div>
+            <div class="card-title">Bear Face Pancakes</div>
+            <div class="card-tagline">Fluffy pancakes shaped into cute bear faces with fruit and banana ears</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('egg-muffins')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/egg-muffins.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🧁</div>
+          <div>
+            <div class="card-title">Veggie Egg Muffins</div>
+            <div class="card-tagline">Mini baked egg cups packed with colourful hidden veggies — grab-and-go morning fuel</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag quick">15 min</span><span class="tag finger">Finger Food</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('french-toast')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/french-toast.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍯</div>
+          <div>
+            <div class="card-title">French Toast Soldiers</div>
+            <div class="card-tagline">Golden strips of eggy toast for dipping into a creamy yogurt pot — very satisfying</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag finger">Finger Food</span><span class="tag quick">10 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('banana-muffins')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/banana-muffins.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍌</div>
+          <div>
+            <div class="card-title">Banana Oat Mini Muffins</div>
+            <div class="card-tagline">3-ingredient muffins with no added sugar — naturally sweet, super soft</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag fun">No Sugar</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('smoothie-bowl')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/smoothie-bowl.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🌈</div>
+          <div>
+            <div class="card-title">Rainbow Smoothie Bowl</div>
+            <div class="card-tagline">Thick blended fruit base decorated into a silly face with toppings — they eat the art</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag helper">Kid Can Help</span><span class="tag easy">Easy</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('dippy-eggs')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/dippy-eggs.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🥚</div>
+          <div>
+            <div class="card-title">Dippy Egg &amp; Toast Fingers</div>
+            <div class="card-tagline">Soft-boiled egg with buttery toast cut into thin soldiers for dipping — classic and loved</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag finger">Finger Food</span><span class="tag quick">8 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('yogurt-parfait')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/yogurt-parfait.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🫙</div>
+          <div>
+            <div class="card-title">Layered Fruit Parfait</div>
+            <div class="card-tagline">Yogurt, granola, and colourful fruit layered in a glass — looks like a fancy dessert for breakfast</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag fun">Fun</span></div>
+      </div>
+
+
+      <div class="recipe-card" onclick="openRecipe('strawberry-toast')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/strawberry-toast.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍓</div>
+          <div>
+            <div class="card-title">Strawberry Cream Toast</div>
+            <div class="card-tagline">Cream cheese spread on toast topped with fresh strawberries — looks fancy, takes 3 minutes</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag quick">3 min</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('overnight-oats')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/overnight-oats.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🌙</div>
+          <div>
+            <div class="card-title">Magic Overnight Oats</div>
+            <div class="card-tagline">Stir together before bed, wake up to a ready breakfast — like real magic</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag fun">No Cook</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('omelette-stars')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/omelette-stars.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">⭐</div>
+          <div>
+            <div class="card-title">Star Egg Omelette</div>
+            <div class="card-tagline">A soft flat omelette cut with a star cookie cutter — served with ketchup for dipping</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag quick">8 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('porridge-face')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/porridge-face.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">😊</div>
+          <div>
+            <div class="card-title">Smiley Face Porridge</div>
+            <div class="card-tagline">Warm creamy oats with a funny face made from banana slices and berries</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ LUNCH ═══ -->
+  <div class="cat-section" data-cat="lunch">
+    <div class="cat-header">
+      <div class="cat-badge">🌤</div>
+      <h2>Lunch</h2>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card" onclick="openRecipe('pizza-face')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/pizza-face.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍕</div>
+          <div>
+            <div class="card-title">Pizza Face</div>
+            <div class="card-tagline">English muffin pizza where the kid decorates a funny face with veggie toppings</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag helper">Kid Can Help</span><span class="tag quick">15 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('pinwheels')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/pinwheels.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🌀</div>
+          <div>
+            <div class="card-title">Pinwheel Sandwiches</div>
+            <div class="card-tagline">Rolled tortilla sliced into little spirals — ham, cheese and cucumber peeking out of every bite</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag finger">Finger Food</span><span class="tag fun">Fun</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('quesadilla')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/quesadilla.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🫓</div>
+          <div>
+            <div class="card-title">Mini Cheese Quesadillas</div>
+            <div class="card-tagline">Crispy golden triangles oozing with melted cheese — served with mild tomato dip</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag quick">10 min</span><span class="tag finger">Finger Food</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('rainbow-pasta')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/rainbow-pasta.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍝</div>
+          <div>
+            <div class="card-title">Rainbow Pasta Salad</div>
+            <div class="card-tagline">Tri-colour pasta tossed with tiny cubes of veg and a light olive oil dressing</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag prep">Make Ahead</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('caterpillar-sandwich')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/caterpillar-sandwich.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐛</div>
+          <div>
+            <div class="card-title">Caterpillar Sandwich</div>
+            <div class="card-tagline">Round sandwich cuts lined up in a row with olive eyes and a carrot smile — they will squeal</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('egg-boats')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/egg-boats.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">⛵</div>
+          <div>
+            <div class="card-title">Egg Salad Boats</div>
+            <div class="card-tagline">Creamy egg salad scooped into mini bread rolls — each one is a little sailing boat</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag fun">Fun</span><span class="tag finger">Finger Food</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('toad-in-hole')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/toad-in-hole.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐸</div>
+          <div>
+            <div class="card-title">Toad in the Hole Toast</div>
+            <div class="card-tagline">An egg fried right inside a hole in a slice of toast — magic happens in the pan</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag quick">8 min</span></div>
+      </div>
+
+
+      <div class="recipe-card" onclick="openRecipe('mini-tacos')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/mini-tacos.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🌮</div>
+          <div>
+            <div class="card-title">Mini Soft Tacos</div>
+            <div class="card-tagline">Tiny tortillas with mild fillings — kids love building and folding their own</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag helper">Kid Can Help</span><span class="tag easy">Easy</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('egg-fried-rice')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/egg-fried-rice.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍳</div>
+          <div>
+            <div class="card-title">Easy Egg Fried Rice</div>
+            <div class="card-tagline">The best use of leftover rice — 10 minutes, one pan, always finished</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag quick">10 min</span><span class="tag easy">Easy</span><span class="tag finger">One Pan</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('cheese-flatbread')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/cheese-flatbread.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🧀</div>
+          <div>
+            <div class="card-title">Cheese &amp; Tomato Flatbread</div>
+            <div class="card-tagline">Mini pita flatbreads topped with tomato sauce and melted cheese — quick DIY pizza</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag quick">12 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('hummus-wrap')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/hummus-wrap.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🫓</div>
+          <div>
+            <div class="card-title">Hummus Veggie Wrap</div>
+            <div class="card-tagline">Soft tortilla spread with hummus and stuffed with colourful veggie strips</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag fun">No Cook</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DINNER ═══ -->
+  <div class="cat-section" data-cat="dinner">
+    <div class="cat-header">
+      <div class="cat-badge">🌙</div>
+      <h2>Dinner</h2>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card" onclick="openRecipe('hedgehog-meatballs')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/hedgehog-meatballs.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🦔</div>
+          <div>
+            <div class="card-title">Hedgehog Meatballs</div>
+            <div class="card-tagline">Juicy chicken meatballs rolled in uncooked rice so they look like spiky little hedgehogs after cooking</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag helper">Kid Can Help</span><span class="tag easy">Easy</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('dino-nuggets')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/dino-nuggets.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🦕</div>
+          <div>
+            <div class="card-title">Homemade Dino Nuggets</div>
+            <div class="card-tagline">Real chicken shaped like dinosaurs with a crispy golden breadcrumb coat — way better than frozen</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag finger">Finger Food</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('hidden-veggie-pasta')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/hidden-veggie-pasta.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍅</div>
+          <div>
+            <div class="card-title">Secret Veggie Pasta Sauce</div>
+            <div class="card-tagline">A rich tomato sauce hiding blended carrots, courgette, and sweet pepper — they will never know</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag prep">Make Ahead</span><span class="tag fun">Sneaky</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('sweet-potato-boats')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/sweet-potato-boats.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🚤</div>
+          <div>
+            <div class="card-title">Sweet Potato Boats</div>
+            <div class="card-tagline">Halved baked sweet potato filled with cheese and corn — little boats ready to sail onto the plate</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('fish-cakes')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/fish-cakes.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐟</div>
+          <div>
+            <div class="card-title">Mini Fish Cakes</div>
+            <div class="card-tagline">Soft potato and tuna patties pan-fried until golden, served with a pea and yogurt dip</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag finger">Finger Food</span><span class="tag easy">Easy</span><span class="tag prep">Make Ahead</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('butterfly-pasta')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/butterfly-pasta.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🦋</div>
+          <div>
+            <div class="card-title">Butterfly Pasta Primavera</div>
+            <div class="card-tagline">Farfalle bow-tie pasta with cherry tomatoes, peas, and a gentle buttery sauce — butterflies in every bite</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag quick">20 min</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('mini-sliders')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/mini-sliders.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍔</div>
+          <div>
+            <div class="card-title">Mini Sliders with Flag Picks</div>
+            <div class="card-tagline">Tiny burgers the perfect size for small hands, each with a little paper flag — feels like a party</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag finger">Finger Food</span><span class="tag easy">Easy</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('lentil-soup')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/lentil-soup.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🥣</div>
+          <div>
+            <div class="card-title">Orange Lentil Soup</div>
+            <div class="card-tagline">Silky blended soup with carrot and red lentils — secretly healthy, served with toast soldiers</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag fun">Healthy</span><span class="tag helper">Freezer Friendly</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('salmon-pasta')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/salmon-pasta.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐟</div>
+          <div>
+            <div class="card-title">Salmon &amp; Pea Pasta</div>
+            <div class="card-tagline">Flaked salmon with sweet peas in a light cream sauce — fancy but takes 15 minutes</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag quick">15 min</span><span class="tag easy">Easy</span><span class="tag fun">Healthy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SNACKS ═══ -->
+  <div class="cat-section" data-cat="snack">
+    <div class="cat-header">
+      <div class="cat-badge">⭐</div>
+      <h2>Snacks</h2>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card" onclick="openRecipe('ants-log')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/ants-log.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐜</div>
+          <div>
+            <div class="card-title">Ants on a Log</div>
+            <div class="card-tagline">Celery sticks filled with peanut butter and dotted with raisin "ants" — a classic that never fails</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag finger">Finger Food</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('veggie-bugs')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/veggie-bugs.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🐞</div>
+          <div>
+            <div class="card-title">Veggie Bugs &amp; Critters</div>
+            <div class="card-tagline">Bell pepper ladybirds, cucumber caterpillars, and broccoli trees arranged on a plate — edible garden</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('frozen-yogurt-bark')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/frozen-yogurt-bark.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🫐</div>
+          <div>
+            <div class="card-title">Frozen Yogurt Bark</div>
+            <div class="card-tagline">Yogurt spread thin and frozen with berries and banana coins pressed on top — shatters into pieces</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span><span class="tag fun">Fun</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('cheese-shapes')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/cheese-shapes.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">⭐</div>
+          <div>
+            <div class="card-title">Star &amp; Heart Cheese Crackers</div>
+            <div class="card-tagline">Sliced cheese stamped into stars and hearts with cookie cutters — simple but magical</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('apple-teeth')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/apple-teeth.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">😁</div>
+          <div>
+            <div class="card-title">Apple Mouth with Teeth</div>
+            <div class="card-tagline">Apple slices with peanut butter + mini marshmallows arranged into a silly grinning mouth</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag finger">Finger Food</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('cucumber-sushi')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/cucumber-sushi.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍱</div>
+          <div>
+            <div class="card-title">Cucumber Sushi Rolls</div>
+            <div class="card-tagline">Thin cucumber slices wrapped around cream cheese and carrot sticks — no seaweed, no fish, totally fun</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('rainbow-skewers')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/rainbow-skewers.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🌈</div>
+          <div>
+            <div class="card-title">Rainbow Fruit Skewers</div>
+            <div class="card-tagline">Coloured fruit threaded in rainbow order — strawberry, orange, pineapple, kiwi, blueberry</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('banana-ice-cream')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/banana-ice-cream.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍌</div>
+          <div>
+            <div class="card-title">1-Ingredient Banana Ice Cream</div>
+            <div class="card-tagline">Frozen bananas blended into silky smooth ice cream — nothing else needed</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">No Sugar</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('blueberry-oat-bars')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/blueberry-oat-bars.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🫐</div>
+          <div>
+            <div class="card-title">Blueberry Oat Bars</div>
+            <div class="card-tagline">Baked oat squares packed with blueberries — no refined sugar, naturally sweet</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">No Sugar</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+      <div class="recipe-card" onclick="openRecipe('apple-nachos')">
+        <img class="card-photo" style="cursor:zoom-in" onclick="openLightbox(this.src);event.stopPropagation()" src="images/apple-nachos.jpg" alt="" onerror="this.style.display='none'">
+        <div class="card-top">
+          <div class="card-emoji">🍎</div>
+          <div>
+            <div class="card-title">Apple Nachos</div>
+            <div class="card-tagline">Apple slices fanned out like nachos, drizzled with peanut butter and topped with granola</div>
+          </div>
+        </div>
+        <div class="card-tags"><span class="tag fun">Fun</span><span class="tag easy">Easy</span><span class="tag helper">Kid Can Help</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeOnOverlay(event)">
+  <div class="modal-wrapper">
+    <button class="modal-close" onclick="closeRecipe()">✕</button>
+    <div class="modal" id="modal-content">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<footer>Made with ❤️ for little chefs aged 3–4 · All recipes are soft, safe, and fun to make together</footer>
+
+<script>
+// Local food photos — downloaded from Wikipedia Commons & Pexels
+const PHOTOS = {
+  // Breakfast
+  'bear-pancakes':        'images/bear-pancakes.jpg',
+  'egg-muffins':          'images/egg-muffins.jpg',
+  'french-toast':         'images/french-toast.jpg',
+  'banana-muffins':       'images/banana-muffins.jpg',
+  'smoothie-bowl':        'images/smoothie-bowl.jpg',
+  'dippy-eggs':           'images/dippy-eggs.jpg',
+  'yogurt-parfait':       'images/yogurt-parfait.jpg',
+  // Lunch
+  'pizza-face':           'images/pizza-face.jpg',
+  'pinwheels':            'images/pinwheels.jpg',
+  'quesadilla':           'images/quesadilla.jpg',
+  'rainbow-pasta':        'images/rainbow-pasta.jpg',
+  'caterpillar-sandwich': 'images/caterpillar-sandwich.jpg',
+  'egg-boats':            'images/egg-boats.jpg',
+  'toad-in-hole':         'images/toad-in-hole.jpg',
+  // Dinner
+  'hedgehog-meatballs':   'images/hedgehog-meatballs.jpg',
+  'dino-nuggets':         'images/dino-nuggets.jpg',
+  'hidden-veggie-pasta':  'images/hidden-veggie-pasta.jpg',
+  'sweet-potato-boats':   'images/sweet-potato-boats.jpg',
+  'fish-cakes':           'images/fish-cakes.jpg',
+  'butterfly-pasta':      'images/butterfly-pasta.jpg',
+  'mini-sliders':         'images/mini-sliders.jpg',
+  // Snacks
+  'ants-log':             'images/ants-log.jpg',
+  'veggie-bugs':          'images/veggie-bugs.jpg',
+  'frozen-yogurt-bark':   'images/frozen-yogurt-bark.jpg',
+  'cheese-shapes':        'images/cheese-shapes.jpg',
+  'apple-teeth':          'images/apple-teeth.jpg',
+  'cucumber-sushi':       'images/cucumber-sushi.jpg',
+  'rainbow-skewers':      'images/rainbow-skewers.jpg',
+  // New Breakfast
+  'strawberry-toast':     'images/strawberry-toast.jpg',
+  'overnight-oats':       'images/overnight-oats.jpg',
+  'omelette-stars':       'images/omelette-stars.jpg',
+  'porridge-face':        'images/porridge-face.jpg',
+  // New Lunch
+  'mini-tacos':           'images/mini-tacos.jpg',
+  'egg-fried-rice':       'images/egg-fried-rice.jpg',
+  'cheese-flatbread':     'images/cheese-flatbread.jpg',
+  'hummus-wrap':          'images/hummus-wrap.jpg',
+  // New Dinner
+  'lentil-soup':          'images/lentil-soup.jpg',
+  'salmon-pasta':         'images/salmon-pasta.jpg',
+  // New Snacks
+  'banana-ice-cream':     'images/banana-ice-cream.jpg',
+  'blueberry-oat-bars':   'images/blueberry-oat-bars.jpg',
+  'apple-nachos':         'images/apple-nachos.jpg',
+};
+
+const RECIPES = {
+
+  'bear-pancakes': {
+    emoji: '🐻', title: 'Bear Face Pancakes',
+    tagline: 'Turn a boring pancake into a bear — blueberry eyes, banana ears, and a strawberry nose',
+    tags: ['Fun','Kid Can Help','Easy'],
+    time: '20 min', serves: '2 bears',
+    ingredients: [
+      '1 cup plain flour', '1 tbsp sugar', '1 tsp baking powder',
+      '1 egg', '¾ cup milk', '1 tbsp butter (melted)',
+      '2 banana slices (ears)', '4 blueberries (eyes)',
+      '1 strawberry (nose)', 'Pinch of salt'
+    ],
+    steps: [
+      'Mix flour, sugar, baking powder and salt in a bowl.',
+      'Whisk together egg, milk and melted butter in another bowl.',
+      'Combine wet and dry ingredients — lumpy is fine, don\'t overmix.',
+      'Pour a big circle onto a warm non-stick pan for the face.',
+      'Add two small circles at the top for ears while still wet.',
+      'Cook until bubbles appear (~2 min), flip carefully, cook 1 more min.',
+      'Place banana slices as ears, blueberries as eyes, strawberry half as nose.',
+      'Add a strip of strawberry for the smile!'
+    ],
+    tip: '🎨 Kids can arrange the face decorations themselves — it\'s the best part!'
+  },
+
+  'egg-muffins': {
+    emoji: '🧁', title: 'Veggie Egg Muffins',
+    tagline: 'Baked mini omelettes in a muffin tin — perfect grab-and-go breakfast',
+    tags: ['Easy','Quick','Finger Food'],
+    time: '25 min', serves: '12 mini muffins',
+    ingredients: [
+      '6 eggs', '3 tbsp milk', '¼ cup grated cheddar',
+      '¼ cup finely diced red pepper', '¼ cup finely diced courgette',
+      '2 tbsp sweetcorn', 'Salt & pinch of pepper',
+      'Butter for greasing tin'
+    ],
+    steps: [
+      'Preheat oven to 180°C. Grease a 12-hole mini muffin tin well.',
+      'Whisk eggs and milk together in a jug.',
+      'Stir in cheese, all the diced veggies, salt and pepper.',
+      'Pour evenly into the muffin tin, filling each hole about ¾ full.',
+      'Bake for 12–15 minutes until just set and lightly golden on top.',
+      'Cool in the tin for 5 minutes before popping out.',
+      'Serve warm or refrigerate for up to 3 days!'
+    ],
+    tip: '💡 Make a big batch on Sunday and warm up through the week. Great cold too.'
+  },
+
+  'french-toast': {
+    emoji: '🍯', title: 'French Toast Soldiers',
+    tagline: 'Golden eggy strips for dipping into yogurt — breakfast feels like dessert',
+    tags: ['Easy','Finger Food','10 min'],
+    time: '10 min', serves: '2 kids',
+    ingredients: [
+      '3 thick slices white bread', '2 eggs',
+      '3 tbsp milk', '½ tsp vanilla extract',
+      'Pinch of cinnamon', 'Butter for frying',
+      '½ cup plain yogurt (for dipping)', '1 tsp honey (for yogurt)'
+    ],
+    steps: [
+      'Whisk eggs, milk, vanilla and cinnamon together in a shallow dish.',
+      'Cut each bread slice into 3–4 finger-width strips.',
+      'Dip each strip in the egg mix, coating all sides.',
+      'Melt butter in a frying pan over medium heat.',
+      'Fry strips for 1–2 minutes each side until golden.',
+      'Mix honey into yogurt to make the dipping sauce.',
+      'Serve strips standing up in a small cup with the yogurt pot alongside.'
+    ],
+    tip: '🍓 Add a few sliced strawberries on the side for dunking too — very popular!'
+  },
+
+  'banana-muffins': {
+    emoji: '🍌', title: 'Banana Oat Mini Muffins',
+    tagline: 'Naturally sweet, no sugar needed — just banana, oats and egg',
+    tags: ['Easy','Kid Can Help','No Sugar'],
+    time: '25 min', serves: '16 mini muffins',
+    ingredients: [
+      '2 very ripe bananas (mashed)', '1 cup rolled oats',
+      '2 eggs', '1 tsp baking powder',
+      '½ tsp cinnamon', 'Optional: handful of blueberries',
+      'Optional: tbsp peanut butter'
+    ],
+    steps: [
+      'Preheat oven to 175°C. Line a mini muffin tin with paper cases.',
+      'Mash bananas well in a bowl — the riper the better, more sweetness!',
+      'Add eggs, oats, baking powder and cinnamon. Mix well.',
+      'Fold in blueberries if using.',
+      'Spoon into muffin cases, filling ¾ full.',
+      'Bake 15–18 minutes until a toothpick comes out clean.',
+      'Cool before serving — they firm up as they cool.'
+    ],
+    tip: '🧊 These freeze brilliantly. Defrost overnight or 30 sec in microwave.'
+  },
+
+  'smoothie-bowl': {
+    emoji: '🌈', title: 'Rainbow Smoothie Bowl',
+    tagline: 'A thick fruity base the kid decorates into a funny face or scene',
+    tags: ['Fun','Kid Can Help','Easy'],
+    time: '10 min', serves: '1 bowl',
+    ingredients: [
+      '1 frozen banana', '½ cup frozen strawberries',
+      '¼ cup yogurt', '1–2 tbsp milk (to blend)',
+      'Toppings: sliced banana, blueberries',
+      'Toppings: raspberries, granola',
+      'Toppings: sliced kiwi, coconut flakes'
+    ],
+    steps: [
+      'Blend frozen banana, strawberries, yogurt and milk until very thick.',
+      'It should be thick enough to hold toppings — add less milk if too thin.',
+      'Pour into a wide bowl.',
+      'Set out all the toppings in small pots.',
+      'Let the child decorate it however they like — face, rainbow, garden, anything!',
+      'Eat quickly before it melts!'
+    ],
+    tip: '🎨 Lay out the toppings like a paint palette and let them go wild. Takes 2 mins, totally eat.'
+  },
+
+  'dippy-eggs': {
+    emoji: '🥚', title: 'Dippy Egg & Toast Fingers',
+    tagline: 'The absolute classic — runny yolk, buttery toast soldiers, pure joy',
+    tags: ['Easy','Finger Food','8 min'],
+    time: '8 min', serves: '1 kid',
+    ingredients: [
+      '1 fresh egg (room temperature)',
+      '1–2 slices white or wholemeal bread',
+      'Soft butter', 'Pinch of salt'
+    ],
+    steps: [
+      'Bring a small pot of water to a rolling boil.',
+      'Gently lower the egg in with a spoon.',
+      'Cook for exactly 5 minutes and 30 seconds for a perfect dippy yolk.',
+      'Meanwhile, toast the bread and butter it generously.',
+      'Cut toast into thin finger-width strips — these are the soldiers.',
+      'Place egg in an egg cup. Slice off the top with a knife (adult does this).',
+      'Serve soldiers alongside for dipping!'
+    ],
+    tip: '🧂 A tiny pinch of salt on the yolk makes it extra delicious. Kids love cracking the top off!'
+  },
+
+  'yogurt-parfait': {
+    emoji: '🫙', title: 'Layered Fruit Parfait',
+    tagline: 'Yogurt, granola and fruit in layers — feels very grown-up and very yummy',
+    tags: ['Easy','Kid Can Help','Fun'],
+    time: '8 min', serves: '1 glass',
+    ingredients: [
+      '½ cup plain or vanilla yogurt',
+      '2–3 tbsp granola or crushed digestive biscuit',
+      'Handful of mixed berries (strawberry, blueberry, raspberry)',
+      '1 banana (sliced)', 'Drizzle of honey (optional)'
+    ],
+    steps: [
+      'Get a clear glass or small jar so you can see the layers.',
+      'Add a spoonful of yogurt at the bottom.',
+      'Sprinkle a layer of granola.',
+      'Add a layer of fruit.',
+      'Repeat the layers until the glass is full.',
+      'Top with a few whole berries and a drizzle of honey.',
+      'Hand it to the child with a long spoon — they love digging through it.'
+    ],
+    tip: '👀 Use a clear glass so they can see all the colourful layers — half the fun!'
+  },
+
+  'pizza-face': {
+    emoji: '🍕', title: 'Pizza Face',
+    tagline: 'The child decorates their own pizza face — guaranteed to eat what they made',
+    tags: ['Fun','Kid Can Help','15 min'],
+    time: '15 min', serves: '2 faces',
+    ingredients: [
+      '2 English muffins (halved) or mini pitta breads',
+      '4 tbsp tomato passata or pizza sauce',
+      '½ cup grated mozzarella',
+      'Olives (eyes)', 'Red pepper strips (mouth)',
+      'Mushroom slices (eyebrows)', 'Sweetcorn (freckles)',
+      'Broccoli floret (nose)'
+    ],
+    steps: [
+      'Preheat oven to 200°C.',
+      'Lay muffin halves on a baking tray.',
+      'Spread a spoonful of tomato sauce on each one.',
+      'Sprinkle with mozzarella.',
+      'Set out all the toppings in little bowls.',
+      'Let the child build a face on top using whatever they like.',
+      'Bake for 8–10 minutes until cheese is melted and bubbly.',
+      'Cool slightly before eating — cheese will be hot!'
+    ],
+    tip: '😂 Take a photo of their pizza face before they eat it. They love seeing their creation!'
+  },
+
+  'pinwheels': {
+    emoji: '🌀', title: 'Pinwheel Sandwiches',
+    tagline: 'Rolled tortilla sliced into little spirals — perfect for lunchboxes and picnics',
+    tags: ['Easy','Finger Food','Fun'],
+    time: '10 min', serves: '12–16 pinwheels',
+    ingredients: [
+      '2 large flour tortillas',
+      '3 tbsp cream cheese or hummus',
+      '4 slices thin ham or turkey',
+      'Handful of baby spinach leaves',
+      '¼ cucumber (sliced into thin strips)',
+      '¼ cup grated cheddar'
+    ],
+    steps: [
+      'Lay a tortilla flat on a board.',
+      'Spread cream cheese or hummus all the way to the edges.',
+      'Layer ham slices across the whole surface.',
+      'Add a line of cucumber strips and a few spinach leaves.',
+      'Sprinkle grated cheese.',
+      'Roll the tortilla up as tightly as you can from one end.',
+      'Wrap in cling film and refrigerate 15 minutes (holds the roll together).',
+      'Slice into 2cm rounds — the spiral pattern appears!'
+    ],
+    tip: '🎨 Use coloured tortillas (spinach green, tomato red) for extra visual fun.'
+  },
+
+  'quesadilla': {
+    emoji: '🫓', title: 'Mini Cheese Quesadillas',
+    tagline: 'Crispy, gooey, golden — the fastest hot lunch ever made',
+    tags: ['Easy','Quick','Finger Food'],
+    time: '10 min', serves: '2 kids',
+    ingredients: [
+      '2 small flour tortillas', '½ cup grated cheddar',
+      '2 tbsp sweetcorn', '2 tbsp finely diced red pepper',
+      'Butter or oil for pan',
+      'For dip: 3 tbsp plain yogurt + 1 tsp tomato ketchup'
+    ],
+    steps: [
+      'Scatter cheese, corn and pepper over half of each tortilla.',
+      'Fold the plain half over to make a half-moon shape.',
+      'Heat a thin layer of butter in a pan over medium heat.',
+      'Cook quesadilla for 2 minutes until golden underneath.',
+      'Flip carefully, cook 1–2 minutes more until cheese is melted.',
+      'Slide onto a board, cool for 2 minutes.',
+      'Cut into wedges (adult does this — still hot).',
+      'Mix yogurt and ketchup for a quick pink dipping sauce.'
+    ],
+    tip: '🌽 Add a tiny pinch of mild paprika to the cheese for a gentle smoky flavour kids love.'
+  },
+
+  'rainbow-pasta': {
+    emoji: '🍝', title: 'Rainbow Pasta Salad',
+    tagline: 'Tri-colour pasta with tiny colourful veg — looks like a celebration in a bowl',
+    tags: ['Fun','Easy','Make Ahead'],
+    time: '20 min', serves: '4 kids',
+    ingredients: [
+      '200g tri-colour fusilli or farfalle', '½ cucumber (tiny cubes)',
+      '10 cherry tomatoes (halved)', '¼ yellow pepper (tiny cubes)',
+      '½ cup sweetcorn', '50g mild cheddar (tiny cubes)',
+      '2 tbsp olive oil', '1 tbsp mild white wine vinegar',
+      'Pinch of salt', 'Fresh basil (optional)'
+    ],
+    steps: [
+      'Cook pasta according to packet instructions. Drain and rinse with cold water.',
+      'Chop all vegetables into very small pieces — pea-sized is ideal for small mouths.',
+      'Whisk together olive oil, vinegar and a pinch of salt.',
+      'Combine pasta, all vegetables and cheese in a big bowl.',
+      'Pour dressing over and toss gently.',
+      'Taste and adjust seasoning.',
+      'Serve at room temperature or slightly chilled.'
+    ],
+    tip: '🥣 This keeps for 2 days in the fridge — perfect for quick lunchbox prep.'
+  },
+
+  'caterpillar-sandwich': {
+    emoji: '🐛', title: 'Caterpillar Sandwich',
+    tagline: 'Round sandwich cuts lined up in a row — a meal that has a face and makes kids laugh',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '10 min', serves: '1 caterpillar',
+    ingredients: [
+      '3 slices bread (white or wholemeal)',
+      '2 tbsp cream cheese or soft butter',
+      'Sliced ham or cheese filling',
+      '2 black olives (sliced, for eyes)',
+      '1 small carrot (cut into smile shape)',
+      '2 thin cucumber slices (for antennae)',
+      'Toothpicks for antennae'
+    ],
+    steps: [
+      'Make 3 sandwiches with your filling of choice.',
+      'Using a round cookie cutter or large glass, cut 1–2 circles from each sandwich.',
+      'Line the circles up in a row on a plate — this is the caterpillar body.',
+      'Place the first circle slightly apart at one end as the head.',
+      'Add two olive halves as eyes on the head circle.',
+      'Shape a small carrot strip into a smile.',
+      'Stick two cucumber slices on toothpicks into the head for antennae.',
+      'Add legs with thin carrot sticks if you like!'
+    ],
+    tip: '✂️ Keep the leftover sandwich crusts — dip them in soup or serve with hummus.'
+  },
+
+  'egg-boats': {
+    emoji: '⛵', title: 'Egg Salad Boats',
+    tagline: 'Creamy egg salad in a little bread roll — each one is its own tiny boat',
+    tags: ['Easy','Fun','Finger Food'],
+    time: '15 min', serves: '4 boats',
+    ingredients: [
+      '4 eggs (hard boiled)', '2 tbsp mayonnaise or plain yogurt',
+      '1 tsp mild mustard', 'Salt and pepper',
+      '4 small dinner rolls or mini baguettes',
+      'Small lettuce leaves', 'Sliced cucumber for garnish'
+    ],
+    steps: [
+      'Hard boil eggs: 10 minutes in boiling water, then cool in cold water.',
+      'Peel and chop eggs into small pieces.',
+      'Mix with mayonnaise (or yogurt), mustard, salt and a tiny pepper.',
+      'Cut the top off each roll and hollow out a little cavity.',
+      'Line the cavity with a small lettuce leaf.',
+      'Spoon egg salad into each roll.',
+      'Cut a triangular "sail" from a cucumber slice and stick with a toothpick.',
+      'Line up the boats on the plate and set sail!'
+    ],
+    tip: '🥒 Plain yogurt instead of mayo makes this lighter — kids can\'t tell the difference.'
+  },
+
+  'toad-in-hole': {
+    emoji: '🐸', title: 'Toad in the Hole Toast',
+    tagline: 'An egg fries inside a cut-out hole in the bread — simple kitchen magic',
+    tags: ['Fun','Easy','8 min'],
+    time: '8 min', serves: '1 kid',
+    ingredients: [
+      '1 slice bread (thick-cut works best)',
+      '1 egg', 'Butter for pan',
+      'Small round cookie cutter or glass',
+      'Salt to taste'
+    ],
+    steps: [
+      'Use a cookie cutter or small glass to cut a hole in the centre of the bread.',
+      'Melt butter in a frying pan over medium-low heat.',
+      'Place the bread slice in the pan.',
+      'Crack the egg directly into the hole.',
+      'Season with a tiny pinch of salt.',
+      'Cook for 2–3 minutes until the white is set.',
+      'Flip very gently with a spatula, cook 30 more seconds if you don\'t want a runny yolk.',
+      'Don\'t forget to toast the cut-out circle too — it\'s a little hat!'
+    ],
+    tip: '🐸 Name the egg "the toad" and the toast "the hole" before serving — kids find this hilarious.'
+  },
+
+  'hedgehog-meatballs': {
+    emoji: '🦔', title: 'Hedgehog Meatballs',
+    tagline: 'Chicken balls rolled in rice so they grow spikes in the oven — like actual hedgehogs',
+    tags: ['Fun','Kid Can Help','Easy'],
+    time: '45 min', serves: '12 hedgehogs',
+    ingredients: [
+      '300g minced chicken or turkey',
+      '1 small onion (grated)', '1 garlic clove (grated)',
+      '1 egg yolk', '2 tbsp breadcrumbs',
+      'Salt and a pinch of pepper',
+      '½ cup long-grain white rice (uncooked, for the spikes)',
+      'Cloves or peppercorns (for eyes)',
+      '200ml chicken stock'
+    ],
+    steps: [
+      'Mix mince, onion, garlic, egg yolk, breadcrumbs, salt and pepper.',
+      'Roll into small balls — about the size of a golf ball.',
+      'Spread uncooked rice on a plate.',
+      'Roll each meatball firmly in the rice until well coated.',
+      'Press 2 cloves or peppercorns into one end of each ball as eyes.',
+      'Place in a baking dish, hedgehogs touching is fine.',
+      'Pour chicken stock over — it shouldn\'t submerge the balls, just go halfway.',
+      'Cover with foil and bake at 180°C for 30 minutes.',
+      'Remove foil and cook 10 more minutes. Rice spikes will be cooked and fluffy!'
+    ],
+    tip: '🦔 The rice puffs up and sticks out like real hedgehog spikes. Pure magic for a 3-year-old.'
+  },
+
+  'dino-nuggets': {
+    emoji: '🦕', title: 'Homemade Dino Nuggets',
+    tagline: 'Real chicken cut into dino shapes — much tastier and healthier than shop-bought',
+    tags: ['Fun','Finger Food','Kid Can Help'],
+    time: '35 min', serves: '15–20 nuggets',
+    ingredients: [
+      '400g chicken breast (cut into chunks)',
+      '½ cup plain flour', '2 eggs (beaten)',
+      '1 cup panko breadcrumbs',
+      '½ tsp mild paprika', '½ tsp garlic powder',
+      'Salt to taste', 'Oil for baking tray',
+      'Dinosaur-shaped cookie cutters (optional)'
+    ],
+    steps: [
+      'Preheat oven to 200°C. Line a tray with baking paper, brush with oil.',
+      'Pound chicken breasts flat between cling film (about 1cm thick).',
+      'Use dinosaur or star cookie cutters to cut shapes — or just cut into chunky pieces.',
+      'Set up three bowls: flour, beaten egg, and breadcrumbs mixed with paprika and garlic.',
+      'Dip each piece: flour → egg → breadcrumbs, pressing firmly.',
+      'Place on baking tray. Spray or drizzle with a little oil.',
+      'Bake 20–22 minutes, flipping halfway, until golden and cooked through.',
+      'Cool 3 minutes before serving — inside will be hot!'
+    ],
+    tip: '🦕 Get dinosaur-shaped cutters from any homeware shop — absolute game-changer at the dinner table.'
+  },
+
+  'hidden-veggie-pasta': {
+    emoji: '🍅', title: 'Secret Veggie Pasta Sauce',
+    tagline: 'A rich, delicious tomato sauce hiding a whole garden of vegetables inside',
+    tags: ['Easy','Make Ahead','Sneaky'],
+    time: '40 min', serves: '4 portions',
+    ingredients: [
+      '1 tin chopped tomatoes (400g)',
+      '1 medium carrot (chopped)', '1 small courgette (chopped)',
+      '½ red pepper (chopped)', '1 small onion (diced)',
+      '2 garlic cloves', '1 tbsp olive oil',
+      '½ tsp dried basil', 'Pinch of salt',
+      '200g pasta (any shape)', 'Grated parmesan to serve'
+    ],
+    steps: [
+      'Heat olive oil in a pan. Gently fry onion and garlic for 5 minutes.',
+      'Add carrot, courgette and red pepper. Cook 8 minutes, stirring occasionally.',
+      'Pour in tinned tomatoes. Add basil and salt.',
+      'Simmer 20 minutes on low heat, stirring occasionally.',
+      'Use a hand blender to blend the sauce completely smooth.',
+      'The vegetables disappear — it just looks like a normal tomato sauce!',
+      'Cook pasta according to packet. Drain and toss with sauce.',
+      'Serve with grated parmesan on top.'
+    ],
+    tip: '🥫 Make a big batch and freeze in portions. Sauce also works on pizza bases!'
+  },
+
+  'sweet-potato-boats': {
+    emoji: '🚤', title: 'Sweet Potato Boats',
+    tagline: 'Soft baked sweet potato halves filled with cheesy corn — cosy and delicious',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '50 min', serves: '4 boats',
+    ingredients: [
+      '2 medium sweet potatoes',
+      '½ cup grated cheddar',
+      '3 tbsp sweetcorn',
+      '1 tbsp butter',
+      'Salt and pinch of pepper',
+      'Optional: 1 tbsp cream cheese'
+    ],
+    steps: [
+      'Preheat oven to 200°C.',
+      'Prick sweet potatoes all over with a fork.',
+      'Bake directly on oven rack for 40–45 minutes until completely soft.',
+      'Cool for 10 minutes, then slice in half lengthways.',
+      'Scoop out most of the flesh into a bowl, leaving a shell.',
+      'Mash flesh with butter, salt, pepper, and cream cheese if using.',
+      'Stir in sweetcorn and half the cheddar.',
+      'Spoon mixture back into shells. Top with remaining cheddar.',
+      'Grill for 3–4 minutes until cheese is melted and bubbling.'
+    ],
+    tip: '🍠 The orange colour and natural sweetness make these very popular with picky eaters.'
+  },
+
+  'fish-cakes': {
+    emoji: '🐟', title: 'Mini Fish Cakes',
+    tagline: 'Crispy on the outside, soft inside — hidden peas and tuna in every bite',
+    tags: ['Finger Food','Easy','Make Ahead'],
+    time: '40 min', serves: '10–12 mini cakes',
+    ingredients: [
+      '300g mashed potato (cooled)', '1 tin tuna in water (drained)',
+      '½ cup frozen peas (thawed)', '1 egg yolk',
+      '2 tbsp plain flour', 'Salt to taste',
+      '1 cup breadcrumbs', 'Oil for frying',
+      'For dip: ½ cup frozen peas + 3 tbsp yogurt + squeeze of lemon'
+    ],
+    steps: [
+      'Mix mashed potato, tuna, peas, egg yolk and flour in a bowl.',
+      'Season with a little salt. Chill in fridge 20 minutes.',
+      'Shape into small patties — slightly smaller than your palm.',
+      'Coat each patty in breadcrumbs.',
+      'Heat a thin layer of oil in a pan over medium heat.',
+      'Fry patties 3 minutes each side until golden brown.',
+      'For the dip: blend peas with yogurt and a squeeze of lemon until smooth.',
+      'Serve fish cakes with the green pea dip.'
+    ],
+    tip: '❄️ Make and freeze uncooked. Fry straight from frozen — just add 2 extra minutes.'
+  },
+
+  'butterfly-pasta': {
+    emoji: '🦋', title: 'Butterfly Pasta Primavera',
+    tagline: 'Bow-tie pasta with peas and tomatoes in a gentle buttery sauce — light and beautiful',
+    tags: ['Fun','Easy','Quick'],
+    time: '20 min', serves: '3 kids',
+    ingredients: [
+      '200g farfalle (bow-tie) pasta',
+      '½ cup frozen peas', '10 cherry tomatoes (halved)',
+      '2 tbsp butter', '2 tbsp grated parmesan',
+      '1 tbsp mild cream cheese',
+      'Salt and a tiny pinch of pepper',
+      'Fresh basil leaves (optional)'
+    ],
+    steps: [
+      'Cook farfalle according to packet instructions. Reserve ½ cup pasta water.',
+      'Add frozen peas to the pasta for the last 2 minutes of cooking.',
+      'Drain pasta and peas, keeping the reserved water.',
+      'Return to pot over low heat. Add butter and cream cheese.',
+      'Stir gently, adding a splash of pasta water to create a silky sauce.',
+      'Add cherry tomatoes and parmesan. Toss to coat.',
+      'Season with a tiny pinch of salt.',
+      'Serve immediately — point out the butterflies (farfalle)!'
+    ],
+    tip: '🦋 Tell the child the bow-ties are butterflies that flew into the pot. They will look for them.'
+  },
+
+  'mini-sliders': {
+    emoji: '🍔', title: 'Mini Sliders with Flag Picks',
+    tagline: 'Tiny proper burgers the perfect size for small hands — with little paper flags on top',
+    tags: ['Fun','Finger Food','Easy'],
+    time: '25 min', serves: '8 mini sliders',
+    ingredients: [
+      '300g minced beef or chicken', '1 tbsp breadcrumbs',
+      '½ tsp mild garlic powder', 'Salt to taste',
+      '8 mini dinner rolls or slider buns',
+      'Cheddar slices (cut to fit)', 'Soft lettuce leaves',
+      'Ketchup or mild tomato sauce',
+      'Toothpicks + small paper squares (for flags)'
+    ],
+    steps: [
+      'Mix mince with breadcrumbs, garlic powder and a pinch of salt.',
+      'Shape into small patties slightly wider than the buns.',
+      'Cook in a lightly oiled pan over medium heat, 3 minutes each side.',
+      'Add a cheese slice on top and cover pan with a lid for 1 minute to melt.',
+      'Slice buns in half. Spread a little ketchup on the bottom.',
+      'Add lettuce, then the cheesy patty.',
+      'Close with the top bun.',
+      'Write the child\'s name or a smiley face on paper, fold over a toothpick for a flag.',
+      'Stick the flag in the top. Serve!'
+    ],
+    tip: '🚩 The flags make these feel like a party. Use coloured paper or stickers for extra fun.'
+  },
+
+  'ants-log': {
+    emoji: '🐜', title: 'Ants on a Log',
+    tagline: 'The most famous kids snack in the world — celery, peanut butter, raisins. Done.',
+    tags: ['Fun','Easy','Finger Food'],
+    time: '5 min', serves: '2 kids',
+    ingredients: [
+      '4 celery stalks', '3 tbsp peanut butter (or sunflower seed butter)',
+      'A small handful of raisins',
+      'Optional: swap raisins for dried cranberries or small chocolate chips'
+    ],
+    steps: [
+      'Wash celery stalks and trim the ends.',
+      'Cut each stalk into 3 equal pieces.',
+      'Fill the hollow groove of each piece with peanut butter.',
+      'Press raisins along the top of the peanut butter — these are the ants.',
+      'Line them up on a plate like a log with ants marching across it.',
+      'Done — that\'s the whole recipe.'
+    ],
+    tip: '🥜 For nut-free schools, sunflower seed butter works perfectly and looks identical.'
+  },
+
+  'veggie-bugs': {
+    emoji: '🐞', title: 'Veggie Bugs & Critters',
+    tagline: 'A whole garden on the plate — ladybirds, caterpillars, and broccoli trees',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '15 min', serves: 'Makes 1 plate',
+    ingredients: [
+      '1 red pepper (for ladybird body)', 'Black olives (for spots and eyes)',
+      '1 cucumber (for caterpillar)', 'Cherry tomatoes (for caterpillar head)',
+      'Broccoli florets (for trees)', 'Carrot sticks (for caterpillar legs)',
+      'Cream cheese dip or hummus (for the "soil")',
+      'Toothpicks'
+    ],
+    steps: [
+      'Cut red pepper into a rounded oval ladybird shape.',
+      'Slice olives and arrange as spots on the pepper ladybird.',
+      'Use two olive pieces for eyes and add a smile with a thin carrot strip.',
+      'Slice cucumber into rounds and line up in a wave — this is the caterpillar.',
+      'Add a cherry tomato at one end as the head with two olive eyes.',
+      'Stick tiny carrot stick legs under the cucumber rounds with toothpick halves.',
+      'Stand broccoli florets in a blob of hummus as trees.',
+      'Arrange everything on a plate as a little garden scene!'
+    ],
+    tip: '📸 Take a photo together before eating — kids love to "destroy" their art by eating it.'
+  },
+
+  'frozen-yogurt-bark': {
+    emoji: '🫐', title: 'Frozen Yogurt Bark',
+    tagline: 'Spread yogurt on a tray, press in fruit, freeze — then shatter into pieces',
+    tags: ['Easy','Kid Can Help','Fun'],
+    time: '10 min + 3h freezing', serves: '6–8 pieces',
+    ingredients: [
+      '1 cup thick Greek yogurt (full fat)',
+      '1 tbsp honey', 'Handful of blueberries',
+      '1 banana (sliced into coins)', 'Handful of raspberries',
+      '1 tbsp granola (optional)',
+      'Few strawberries (sliced)'
+    ],
+    steps: [
+      'Mix honey into yogurt.',
+      'Line a small baking tray with baking paper.',
+      'Spread yogurt mixture into an even layer about 1cm thick.',
+      'Arrange all the fruit on top, pressing in slightly.',
+      'Sprinkle granola over if using.',
+      'Freeze for at least 3 hours, or overnight.',
+      'Break into rough pieces — just like bark!',
+      'Serve immediately and eat fast before it melts.'
+    ],
+    tip: '❄️ Keep pieces in a freezer bag. Great for hot days — a healthy ice cream alternative!'
+  },
+
+  'cheese-shapes': {
+    emoji: '⭐', title: 'Star & Heart Cheese Crackers',
+    tagline: 'Cheese cut into fun shapes with cookie cutters — the simplest thing that kids love',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '5 min', serves: '1 snack plate',
+    ingredients: [
+      '4–5 slices of cheese (cheddar or Edam, medium thickness)',
+      'Mini cookie cutters: stars, hearts, animals',
+      'Crackers or plain biscuits',
+      'Optional: grapes and apple slices alongside'
+    ],
+    steps: [
+      'Lay cheese slices flat on a cutting board.',
+      'Press cookie cutters firmly through each slice.',
+      'Pop out the shapes.',
+      'Arrange on a plate with crackers and fruit.',
+      'Let the child choose which cracker each shape goes on.',
+      'Done — the world\'s fastest snack.'
+    ],
+    tip: '🧀 The cut-away cheese scraps are still perfectly good — dice into tiny cubes for pasta salad.'
+  },
+
+  'apple-teeth': {
+    emoji: '😁', title: 'Apple Mouth with Teeth',
+    tagline: 'Apple slices + peanut butter + mini marshmallows = a grinning monster face',
+    tags: ['Fun','Easy','Finger Food'],
+    time: '5 min', serves: '2 monsters',
+    ingredients: [
+      '1 apple (any colour)',
+      '2 tbsp peanut butter',
+      '10–12 mini marshmallows',
+      'Optional: a raisin or blueberry for a tongue'
+    ],
+    steps: [
+      'Slice the apple into quarters and remove the core.',
+      'Spread a line of peanut butter along the inside curve of two quarters.',
+      'Press mini marshmallows along the peanut butter — these are the teeth.',
+      'Put the second apple quarter on top like closing a mouth.',
+      'Add a raisin or blueberry at one end as a tongue peeking out.',
+      'Make as many monsters as you need.'
+    ],
+    tip: '😂 These photograph brilliantly. Make one big one and one small one — mummy and baby monster.'
+  },
+
+  'cucumber-sushi': {
+    emoji: '🍱', title: 'Cucumber Sushi Rolls',
+    tagline: 'No seaweed, no fish — just cucumber, cream cheese and carrot wrapped into fun rolls',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '15 min', serves: '16 mini rolls',
+    ingredients: [
+      '1 large cucumber', '3 tbsp cream cheese',
+      '2–3 thin carrot sticks (or pepper strips)',
+      'Optional: thin strips of ham',
+      'Sesame seeds for topping (optional)'
+    ],
+    steps: [
+      'Use a vegetable peeler to peel long thin strips of cucumber (the "seaweed").',
+      'Lay a strip flat on the board.',
+      'Spread a thin layer of cream cheese along it.',
+      'Place a carrot stick at one end.',
+      'Roll tightly from the carrot end.',
+      'Stand upright — it looks exactly like a sushi roll!',
+      'Repeat with remaining cucumber strips.',
+      'Sprinkle sesame seeds on top if using.',
+      'Arrange on a plate just like real sushi!'
+    ],
+    tip: '🍱 Use a bamboo sushi mat if you have one — makes rolling easier and kids think it\'s a proper sushi kitchen.'
+  },
+
+  'rainbow-skewers': {
+    emoji: '🌈', title: 'Rainbow Fruit Skewers',
+    tagline: 'Thread fruit in rainbow colour order — red, orange, yellow, green, blue, purple',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '10 min', serves: '4 skewers',
+    ingredients: [
+      'Strawberries (red)', 'Mandarin segments (orange)',
+      'Pineapple chunks (yellow)', 'Kiwi slices (green)',
+      'Blueberries (blue-purple)', 'Grapes, halved (purple)',
+      '4 wooden skewers (cut to safe length)',
+      'Optional dip: yogurt + tiny drizzle of honey'
+    ],
+    steps: [
+      'Prepare all fruit — wash, peel, and cut into similar-sized pieces.',
+      'Show the child the rainbow order: red → orange → yellow → green → blue/purple.',
+      'Let them thread the fruit onto skewers following the rainbow.',
+      'Trim skewer tips if sharp.',
+      'Serve standing up in a glass or lying flat.',
+      'Mix yogurt with honey for a simple dipping sauce.',
+    ],
+    tip: '🌈 Learning colours while building their own food = double win. They always eat everything.'
+  },
+  'strawberry-toast': {
+    emoji: '🍓', title: 'Strawberry Cream Toast',
+    tagline: 'Cream cheese spread on toast topped with fresh strawberries — looks fancy, takes 3 minutes',
+    tags: ['Easy','Quick','Kid Can Help'],
+    time: '3 min', serves: '1 child',
+    ingredients: [
+      '2 slices thick white or wholemeal bread',
+      '3 tbsp cream cheese',
+      '6–8 fresh strawberries (sliced)',
+      '1 tsp honey (optional drizzle)',
+    ],
+    steps: [
+      'Toast the bread until golden.',
+      'Spread a generous layer of cream cheese on each slice.',
+      'Hull and slice the strawberries thinly.',
+      'Lay the strawberry slices all over the cream cheese.',
+      'Drizzle a tiny bit of honey over the top.',
+      'Cut into triangles or fingers and serve straight away.',
+    ],
+    tip: '🍓 Try it with raspberries or banana slices too — any soft fruit works!'
+  },
+
+  'overnight-oats': {
+    emoji: '🌙', title: 'Magic Overnight Oats',
+    tagline: 'Stir together before bed, wake up to a ready breakfast — like real magic',
+    tags: ['Easy','No Cook','Kid Can Help'],
+    time: '5 min prep + overnight', serves: '1 jar',
+    ingredients: [
+      '½ cup rolled oats',
+      '½ cup milk (any kind)',
+      '3 tbsp plain yogurt',
+      '1 tsp honey or maple syrup',
+      'Toppings: banana, berries, a sprinkle of granola',
+    ],
+    steps: [
+      'Put oats, milk, yogurt and honey in a jar or small bowl.',
+      'Stir everything together well.',
+      'Put a lid or cling film on top.',
+      'Put it in the fridge overnight (or at least 4 hours).',
+      'In the morning, give it a stir — it will be thick and creamy.',
+      'Add banana slices and berries on top.',
+      'Eat cold straight from the jar!',
+    ],
+    tip: '🌟 Make 3–4 jars on a Sunday and have breakfast sorted for the whole week!'
+  },
+
+  'omelette-stars': {
+    emoji: '⭐', title: 'Star Egg Omelette',
+    tagline: 'A soft flat omelette cut with a star cookie cutter — served with ketchup for dipping',
+    tags: ['Fun','Easy','Quick'],
+    time: '8 min', serves: '1 child',
+    ingredients: [
+      '2 eggs',
+      '1 tbsp milk',
+      'Pinch of salt',
+      'Small knob of butter',
+      'Optional: 2 tbsp grated cheddar',
+      'Ketchup for dipping',
+    ],
+    steps: [
+      'Crack eggs into a bowl, add milk and salt, whisk well.',
+      'Melt butter in a small non-stick frying pan over low-medium heat.',
+      'Pour in the egg mix and swirl to cover the whole base.',
+      'Sprinkle cheese on one half if using.',
+      'Cook slowly without stirring until just set on top (2–3 min).',
+      'Slide onto a board and let cool for 1 minute.',
+      'Press a star (or heart, or dinosaur) cookie cutter firmly through it.',
+      'Serve the star with ketchup on the side!',
+    ],
+    tip: '⭐ The offcuts taste just as good — chop them into strips and dip away!'
+  },
+
+  'porridge-face': {
+    emoji: '😊', title: 'Smiley Face Porridge',
+    tagline: 'Warm creamy oats with a funny face made from banana slices and berries',
+    tags: ['Fun','Easy','Kid Can Help'],
+    time: '8 min', serves: '1 child',
+    ingredients: [
+      '½ cup rolled oats',
+      '1 cup milk',
+      'Pinch of salt',
+      '½ tsp honey',
+      '½ banana (sliced into rounds)',
+      'A small handful of blueberries or raspberries',
+      '2 raisins',
+    ],
+    steps: [
+      'Put oats and milk in a small saucepan.',
+      'Cook on medium heat, stirring constantly, for about 4–5 minutes until thick.',
+      'Add a pinch of salt and honey, stir in.',
+      'Pour into a shallow bowl and spread flat.',
+      'Use banana slices for eyes and a big smile.',
+      'Add blueberries as pupils, raisins as a nose.',
+      'Use a strip of raspberry for eyebrows if feeling creative!',
+    ],
+    tip: '😊 Let the child name their porridge face — they\'ll be much more excited to eat it!'
+  },
+
+  'mini-tacos': {
+    emoji: '🌮', title: 'Mini Soft Tacos',
+    tagline: 'Tiny tortillas with mild fillings — kids love building and folding their own',
+    tags: ['Fun','Kid Can Help','Easy'],
+    time: '15 min', serves: '2 children (6 mini tacos)',
+    ingredients: [
+      '6 small flour tortillas (or cut large ones with a round cutter)',
+      '½ cup grated mild cheddar',
+      '½ cup sweetcorn (drained tinned)',
+      '¼ cup mild tomato salsa',
+      '2 tbsp sour cream',
+      'A few lettuce leaves (torn small)',
+      'Optional: ¼ avocado, mashed',
+    ],
+    steps: [
+      'Warm the mini tortillas in a dry pan for 30 seconds each side.',
+      'Put all the fillings in small bowls on the table.',
+      'Let the child spoon a little of each into their tortilla.',
+      'Fold the tortilla in half to eat — or roll it up!',
+      'Start with cheese and corn, then add salsa and sour cream.',
+    ],
+    tip: '🌮 If you can\'t find mini tortillas, use a big glass to cut circles from regular sized ones!'
+  },
+
+  'egg-fried-rice': {
+    emoji: '🍳', title: 'Easy Egg Fried Rice',
+    tagline: 'The best use of leftover rice — 10 minutes, one pan, always finished',
+    tags: ['Quick','Easy','One Pan'],
+    time: '10 min', serves: '2 children',
+    ingredients: [
+      '1½ cups cooked rice (cold leftover rice is best)',
+      '2 eggs',
+      '½ cup frozen peas',
+      '½ small carrot (grated or finely diced)',
+      '1 tbsp soy sauce (low salt)',
+      '1 tsp sesame oil (or butter)',
+      '1 tbsp vegetable oil',
+    ],
+    steps: [
+      'Heat oil in a wok or large frying pan over high heat.',
+      'Add the carrot and stir-fry for 2 minutes.',
+      'Add the cold rice and break up any clumps while stirring.',
+      'Push the rice to one side of the pan.',
+      'Crack both eggs into the empty side and scramble them quickly.',
+      'When egg is just set, mix it all together with the rice.',
+      'Add the frozen peas, soy sauce and sesame oil.',
+      'Stir-fry for 2 more minutes until everything is hot. Serve!',
+    ],
+    tip: '💡 Day-old cold rice fries up much better than fresh rice — it goes fluffy not mushy!'
+  },
+
+  'cheese-flatbread': {
+    emoji: '🧀', title: 'Cheese & Tomato Flatbread',
+    tagline: 'Mini pita flatbreads topped with tomato sauce and melted cheese — quick DIY pizza',
+    tags: ['Easy','Kid Can Help','Quick'],
+    time: '12 min', serves: '2 children',
+    ingredients: [
+      '2 mini pita breads or small flatbreads',
+      '3 tbsp tomato purée or passata',
+      '½ tsp dried oregano',
+      '½ cup grated mozzarella or cheddar',
+      '4–5 cherry tomatoes (halved)',
+      'Optional toppings: sweetcorn, olives, sliced peppers',
+    ],
+    steps: [
+      'Preheat grill to medium-high (or oven to 200°C).',
+      'Lay flatbreads on a baking tray.',
+      'Mix tomato purée with oregano and spread over each flatbread.',
+      'Scatter cheese evenly on top.',
+      'Add cherry tomatoes and any extra toppings.',
+      'Grill for 4–5 minutes until cheese is bubbling and edges are golden.',
+      'Cool for 1 minute, then cut into strips or triangles.',
+    ],
+    tip: '🍕 Let the child add their own toppings — they\'ll eat every last bite of something they made themselves!'
+  },
+
+  'hummus-wrap': {
+    emoji: '🫓', title: 'Hummus Veggie Wrap',
+    tagline: 'Soft tortilla spread with hummus and stuffed with colourful veggie strips',
+    tags: ['Easy','No Cook','Kid Can Help'],
+    time: '5 min', serves: '1 child',
+    ingredients: [
+      '1 large soft flour tortilla',
+      '3 tbsp hummus',
+      '¼ cucumber (cut into thin sticks)',
+      '1 small carrot (peeled and grated)',
+      '¼ red pepper (cut into thin strips)',
+      '1 tbsp cream cheese (optional)',
+      'A few lettuce leaves',
+    ],
+    steps: [
+      'Lay the tortilla flat on the worktop.',
+      'Spread hummus all over the middle, leaving a 2cm border.',
+      'Layer the lettuce leaves down the centre.',
+      'Pile carrot, cucumber and pepper strips on top of the lettuce.',
+      'Add cream cheese if using.',
+      'Fold in the two short sides, then roll up tightly.',
+      'Cut in half diagonally to reveal the colourful filling!',
+    ],
+    tip: '🎨 The more colourful the filling, the more exciting it is — use red, orange and green veg!'
+  },
+
+
+  'lentil-soup': {
+    emoji: '🥣', title: 'Orange Lentil Soup',
+    tagline: 'Silky blended soup with carrot and red lentils — secretly healthy, served with toast soldiers',
+    tags: ['Easy','Healthy','Freezer Friendly'],
+    time: '30 min', serves: '4 portions',
+    ingredients: [
+      '1 cup red lentils (rinsed)',
+      '2 large carrots (peeled and chopped)',
+      '1 onion (diced)',
+      '1 litre vegetable stock (low salt)',
+      '1 tsp mild cumin',
+      '1 tbsp olive oil',
+      'Salt to taste',
+      'Toast soldiers to serve',
+    ],
+    steps: [
+      'Heat olive oil in a large saucepan over medium heat.',
+      'Fry the onion gently for 5 minutes until soft.',
+      'Add carrots and cumin, stir for 2 minutes.',
+      'Add lentils and pour in the stock.',
+      'Bring to a boil, then simmer for 20 minutes until lentils are completely soft.',
+      'Use a blender or stick blender to blend until smooth.',
+      'Season with a tiny pinch of salt, add water if too thick.',
+      'Serve in a wide shallow bowl with toast fingers alongside.',
+    ],
+    tip: '🥣 Freeze in ice cube trays — great for toddler portions, just pop a few out and reheat!'
+  },
+
+  'salmon-pasta': {
+    emoji: '🐟', title: 'Salmon & Pea Pasta',
+    tagline: 'Flaked salmon with sweet peas in a light cream sauce — fancy but takes 15 minutes',
+    tags: ['Quick','Easy','Healthy'],
+    time: '15 min', serves: '2 children',
+    ingredients: [
+      '150g pasta (farfalle, fusilli or penne)',
+      '1 salmon fillet (approx 130g)',
+      '½ cup frozen peas',
+      '2 tbsp cream cheese',
+      'Juice of ½ lemon',
+      '1 tsp butter',
+      'Pinch of salt',
+    ],
+    steps: [
+      'Cook pasta in salted boiling water per packet instructions.',
+      '5 minutes before pasta is done, place the salmon fillet on top of the pasta in the water.',
+      'After 4 minutes, add the frozen peas to the water.',
+      'Drain pasta, peas, and carefully lift out the salmon.',
+      'Flake the salmon into chunky pieces, removing any bones.',
+      'Toss pasta and peas with cream cheese, butter and lemon juice.',
+      'Gently fold in the salmon flakes.',
+      'Serve warm — no extra seasoning usually needed!',
+    ],
+    tip: '🐟 Cooking salmon in the pasta water is a clever trick — less washing up and the fish stays moist!'
+  },
+
+  'banana-ice-cream': {
+    emoji: '🍌', title: '1-Ingredient Banana Ice Cream',
+    tagline: 'Frozen bananas blended into silky smooth ice cream — nothing else needed',
+    tags: ['No Sugar','Easy','Kid Can Help'],
+    time: '5 min + 3h freeze', serves: '2 children',
+    ingredients: [
+      '3 very ripe bananas (the browner the better!)',
+      'Optional mix-ins: 1 tsp peanut butter, a few berries, ½ tsp cocoa powder',
+    ],
+    steps: [
+      'Peel the bananas and slice into coins.',
+      'Lay on a baking tray lined with baking paper.',
+      'Freeze for at least 3 hours or overnight.',
+      'Drop frozen banana pieces into a food processor or blender.',
+      'Blend, stopping to scrape down sides every 30 seconds.',
+      'At first it looks crumbly — keep going! After 2–3 minutes it becomes smooth and creamy.',
+      'Eat immediately for soft-serve texture.',
+      'Or refreeze for 30 more minutes for scoopable ice cream.',
+    ],
+    tip: '🍌 The riper the bananas, the sweeter and creamier the result — black spotty bananas are perfect!'
+  },
+
+  'blueberry-oat-bars': {
+    emoji: '🫐', title: 'Blueberry Oat Bars',
+    tagline: 'Baked oat squares packed with blueberries — no refined sugar, naturally sweet',
+    tags: ['No Sugar','Easy','Kid Can Help'],
+    time: '25 min', serves: '9 small squares',
+    ingredients: [
+      '1½ cups rolled oats',
+      '2 very ripe bananas (mashed)',
+      '1 cup fresh or frozen blueberries',
+      '2 tbsp honey or maple syrup',
+      '½ tsp cinnamon',
+      '1 tsp baking powder',
+      'Pinch of salt',
+    ],
+    steps: [
+      'Preheat oven to 175°C. Line a small square baking tin (20x20cm) with baking paper.',
+      'Mash the bananas very well in a large bowl.',
+      'Add oats, honey, cinnamon, baking powder and salt. Mix well.',
+      'Gently fold in the blueberries — don\'t overmix or they\'ll burst.',
+      'Press mixture into the lined tin in an even layer.',
+      'Bake for 18–20 minutes until golden and set.',
+      'Cool completely before cutting into 9 squares.',
+      'Store in the fridge for up to 5 days.',
+    ],
+    tip: '🫐 These taste even better the next day once they\'ve firmed up in the fridge!'
+  },
+
+  'apple-nachos': {
+    emoji: '🍎', title: 'Apple Nachos',
+    tagline: 'Apple slices fanned out like nachos, drizzled with peanut butter and topped with granola',
+    tags: ['Fun','Easy','No Cook'],
+    time: '5 min', serves: '1 child',
+    ingredients: [
+      '1 apple (any kind)',
+      '2 tbsp peanut butter',
+      '1 tbsp granola or crushed cornflakes',
+      '1 tbsp raisins',
+      '1 tsp honey',
+      'Optional: mini chocolate chips or shredded coconut',
+    ],
+    steps: [
+      'Core the apple (ask a grown-up to help) and slice into thin rounds.',
+      'Fan the slices out on a plate like nachos.',
+      'Warm the peanut butter in a microwave for 15 seconds to make it drizzleable.',
+      'Drizzle the peanut butter all over the apple slices.',
+      'Scatter granola and raisins on top.',
+      'Finish with a tiny drizzle of honey.',
+      'Serve immediately — eat like you\'re eating nachos!',
+    ],
+    tip: '🍎 Try with almond butter, sunflower seed butter, or even cream cheese for variety!'
+  },
+
+};
+
+function openRecipe(id) {
+  const r = RECIPES[id];
+  if (!r) return;
+  const photoUrl = PHOTOS[id];
+  const photoHtml = photoUrl
+    ? `<img src="${photoUrl}" alt="${r.title}" class="modal-photo" onerror="this.outerHTML='<div class=modal-photo-placeholder>${r.emoji}</div>'">`
+    : `<div class="modal-photo-placeholder">${r.emoji}</div>`;
+  const el = document.getElementById('modal-content');
+  el.innerHTML = `
+    ${photoHtml}
+    <div class="modal-header">
+      <div class="modal-emoji">${r.emoji}</div>
+      <div>
+        <div class="modal-title">${r.title}</div>
+        <div class="modal-tagline">${r.tagline}</div>
+        <div class="card-tags" style="padding:0; margin-top:6px;">${r.tags.map(t => `<span class="tag fun">${t}</span>`).join('')}
+          <span class="tag prep">⏱ ${r.time}</span>
+          <span class="tag prep">👶 ${r.serves}</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title">🛒 What you need</div>
+      <ul class="ingredients-list">${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+      <div class="modal-section-title">👩‍🍳 How to make it</div>
+      <ol class="steps-list">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      ${r.tip ? `<div class="tip-box"><span>💡</span><span>${r.tip}</span></div>` : ''}
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeRecipe() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOnOverlay(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeRecipe();
+}
+
+// Category filtering
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const cat = pill.dataset.cat;
+    document.querySelectorAll('.cat-section').forEach(section => {
+      if (cat === 'all' || section.dataset.cat === cat) {
+        section.style.display = '';
+      } else {
+        section.style.display = 'none';
+      }
+    });
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeRecipe();
+});
+
+</script>
+
+</body>
+</html>
